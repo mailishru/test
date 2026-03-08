@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🌊 Great Ocean Road</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f2f2f7; color: #1c1c1e; font-size: 16px; }
+  .header { background: linear-gradient(135deg, #1a5276, #2980b9); color: white; padding: 24px 16px 20px; text-align: center; }
+  .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.85; }
+  .badges { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+  .day-block { margin: 16px 12px 0; }
+  .day-header { border-radius: 12px 12px 0 0; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .day-header.j1 { background: #e67e22; }
+  .day-header.j2 { background: #1a5276; }
+  .day-header.j3 { background: #27ae60; }
+  .day-num { font-size: 28px; font-weight: 800; color: white; opacity: 0.9; line-height: 1; }
+  .day-info { color: white; }
+  .day-title { font-size: 15px; font-weight: 700; }
+  .day-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+  .stops { background: white; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .stop { display: flex; padding: 12px 16px; border-bottom: 1px solid #f2f2f7; gap: 12px; align-items: flex-start; }
+  .stop:last-child { border-bottom: none; }
+  .stop-icon { font-size: 20px; min-width: 28px; text-align: center; margin-top: 2px; }
+  .stop-content { flex: 1; }
+  .stop-time { font-size: 11px; font-weight: 700; color: #8e8e93; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stop-place { font-size: 15px; font-weight: 600; color: #1c1c1e; margin: 2px 0; }
+  .stop-desc { font-size: 13px; color: #6d6d72; line-height: 1.4; margin-top: 2px; }
+  .drive-row { display: flex; align-items: center; padding: 7px 16px; background: #f9f9fb; border-bottom: 1px solid #f2f2f7; gap: 8px; }
+  .drive-row .arrow { color: #c7c7cc; font-size: 14px; }
+  .drive-row .drive-text { font-size: 13px; color: #8e8e93; font-style: italic; }
+  .sleep-row { display: flex; align-items: center; padding: 10px 16px; background: #eaf4fb; border-bottom: 1px solid #d6eaf8; gap: 10px; }
+  .sleep-icon { font-size: 18px; }
+  .sleep-text { font-size: 13px; font-weight: 700; color: #1a5276; }
+  .sleep-sub { font-size: 12px; color: #5d8aa8; margin-top: 1px; }
+  .section-title { font-size: 13px; font-weight: 700; color: #8e8e93; text-transform: uppercase; letter-spacing: 0.8px; padding: 20px 16px 8px; }
+  .camp-block { margin: 0 12px 10px; background: white; border-radius: 12px; overflow: hidden; }
+  .camp-item { padding: 14px 16px; border-bottom: 1px solid #f2f2f7; }
+  .camp-item:last-child { border-bottom: none; }
+  .camp-night { font-size: 11px; font-weight: 700; color: #8e8e93; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .camp-name { font-size: 15px; font-weight: 700; color: #1c1c1e; margin-bottom: 4px; }
+  .camp-type { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+  .free { background: #d5f5e3; color: #1e8449; }
+  .paid { background: #d6eaf8; color: #1a5276; }
+  .camp-desc { font-size: 13px; color: #6d6d72; line-height: 1.4; }
+  .camp-price { font-size: 13px; font-weight: 600; color: #e67e22; margin-top: 5px; }
+  .tip-block { margin: 0 12px 10px; background: #fffde7; border-radius: 12px; padding: 14px 16px; border-left: 4px solid #f9ca24; }
+  .tip-title { font-size: 13px; font-weight: 700; color: #7d6608; margin-bottom: 4px; }
+  .tip-text { font-size: 13px; color: #6d6d72; line-height: 1.5; }
+  .maps-block { margin: 0 12px 10px; background: white; border-radius: 12px; overflow: hidden; }
+  .maps-item { padding: 14px 16px; border-bottom: 1px solid #f2f2f7; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .maps-item:last-child { border-bottom: none; }
+  .maps-label { font-size: 14px; font-weight: 600; color: #1c1c1e; }
+  .maps-sub { font-size: 12px; color: #8e8e93; margin-top: 2px; line-height: 1.4; }
+  .maps-btn { background: #007aff; color: white; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .warn-block { margin: 0 12px 10px; background: #fdf2f8; border-radius: 12px; padding: 14px 16px; border-left: 4px solid #e74c3c; }
+  .warn-title { font-size: 13px; font-weight: 700; color: #c0392b; margin-bottom: 4px; }
+  .warn-text { font-size: 13px; color: #6d6d72; line-height: 1.5; }
+  .footer { text-align: center; padding: 24px 16px; color: #8e8e93; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌊 Great Ocean Road</h1>
+  <p>Road trip en boucle depuis Melbourne</p>
+  <div class="badges">
+    <span class="badge">📅 Lundi → Mercredi</span>
+    <span class="badge">🚗 ~800 km</span>
+    <span class="badge">3 jours</span>
+  </div>
+</div>
+
+<div class="section-title">Itinéraire</div>
+
+<div class="day-block">
+  <div class="day-header j1">
+    <div class="day-num">J1</div>
+    <div class="day-info">
+      <div class="day-title">LUNDI — Melbourne › Cape Otway</div>
+      <div class="day-sub">~4h de route · départ 8h</div>
+    </div>
+  </div>
+  <div class="stops">
+    <div class="stop">
+      <div class="stop-icon">🚗</div>
+      <div class="stop-content">
+        <div class="stop-time">8h00</div>
+        <div class="stop-place">Départ Melbourne</div>
+        <div class="stop-desc">Plein d'essence, M1 direction Geelong. Activer "Éviter les péages" dans Maps pour quitter Melbourne — la GOR est gratuite.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">1h depuis Melbourne</span></div>
+    <div class="stop">
+      <div class="stop-icon">🏄</div>
+      <div class="stop-content">
+        <div class="stop-time">9h00 — 30 min</div>
+        <div class="stop-place">Torquay · Bells Beach</div>
+        <div class="stop-desc">Départ officiel de la GOR. Plage de surf légendaire. Le Memorial Arch se trouve à l'entrée de la ville. Stop photos sur la falaise.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">1h le long de la côte — rester sur la B100 !</span></div>
+    <div class="stop">
+      <div class="stop-icon">🍽️</div>
+      <div class="stop-content">
+        <div class="stop-time">12h00 — 1h</div>
+        <div class="stop-place">Lorne — Déjeuner</div>
+        <div class="stop-desc">Jolie ville côtière animée. Bons cafés sur la rue principale face à la mer.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">1h jusqu'à Apollo Bay</span></div>
+    <div class="stop">
+      <div class="stop-icon">☕</div>
+      <div class="stop-content">
+        <div class="stop-time">14h30 — 20 min</div>
+        <div class="stop-place">Apollo Bay — Pause café</div>
+        <div class="stop-desc">Ville de pêcheurs authentique. Pause rapide avant de continuer vers Johanna Beach et Cape Otway.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">20 min — petit détour</span></div>
+    <div class="stop">
+      <div class="stop-icon">🌊</div>
+      <div class="stop-content">
+        <div class="stop-time">15h15 — 30 min</div>
+        <div class="stop-place">Johanna Beach</div>
+        <div class="stop-desc">Plage sauvage et spectaculaire, souvent déserte. Falaises impressionnantes. Petit détour de 15 min depuis la GOR.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">30 min vers Cape Otway</span></div>
+    <div class="stop">
+      <div class="stop-icon">🔦</div>
+      <div class="stop-content">
+        <div class="stop-time">16h15 — 45 min</div>
+        <div class="stop-place">Cape Otway — Le Phare</div>
+        <div class="stop-desc">Plus ancien phare d'Australie. Vue imprenable sur le détroit de Bass. Entrée ~20 AUD. Ferme à 17h30 — arriver avant 17h.</div>
+      </div>
+    </div>
+    <div class="sleep-row">
+      <div class="sleep-icon">🌙</div>
+      <div>
+        <div class="sleep-text">Nuit 1 — Johanna Beach ou Apollo Bay</div>
+        <div class="sleep-sub">Voir options ci-dessous</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="day-block">
+  <div class="day-header j2">
+    <div class="day-num">J2</div>
+    <div class="day-info">
+      <div class="day-title">MARDI — Otways › Apôtres › Princetown</div>
+      <div class="day-sub">~3h de route · journée phare !</div>
+    </div>
+  </div>
+  <div class="stops">
+    <div class="stop">
+      <div class="stop-icon">🌅</div>
+      <div class="stop-content">
+        <div class="stop-time">8h30</div>
+        <div class="stop-place">Départ</div>
+        <div class="stop-desc">Depuis Johanna Beach ou Apollo Bay.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">30 min depuis Johanna / 45 min depuis Apollo Bay</span></div>
+    <div class="stop">
+      <div class="stop-icon">🌲</div>
+      <div class="stop-content">
+        <div class="stop-time">9h00 — 15 min</div>
+        <div class="stop-place">The Redwoods Otways</div>
+        <div class="stop-desc">Forêt de séquoias californiens de 85 ans. Très photogénique, balade rapide. Gratuit.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">5 min</span></div>
+    <div class="stop">
+      <div class="stop-icon">💧</div>
+      <div class="stop-content">
+        <div class="stop-time">9h20 — 30 min</div>
+        <div class="stop-place">Hopetoun Falls ⭐</div>
+        <div class="stop-desc">La plus belle cascade de la GOR — 30m de chute dans une forêt brumeuse. Balade 1km A/R. Descendre jusqu'à la plateforme du bas. Gratuit.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">1h jusqu'aux Apôtres</span></div>
+    <div class="stop">
+      <div class="stop-icon">🐨</div>
+      <div class="stop-content">
+        <div class="stop-time">10h30 — en roulant</div>
+        <div class="stop-place">Koalas sauvages</div>
+        <div class="stop-desc">Gardez l'œil dans les arbres — meilleur endroit d'Australie pour voir des koalas sauvages !</div>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="stop-icon">🪨</div>
+      <div class="stop-content">
+        <div class="stop-time">11h30 — 1h</div>
+        <div class="stop-place">Twelve Apostles ⭐⭐</div>
+        <div class="stop-desc">LE site emblématique. Toutes les plateformes valent le détour. Gratuit. Astuce : revenez ce soir depuis Princetown (20 min) pour le coucher de soleil.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">5 min</span></div>
+    <div class="stop">
+      <div class="stop-icon">🌊</div>
+      <div class="stop-content">
+        <div class="stop-time">12h45 — 30 min</div>
+        <div class="stop-place">Loch Ard Gorge ⭐⭐</div>
+        <div class="stop-desc">Le plus beau spot de toute la route. Gorge encaissée aux eaux turquoise, histoire du naufrage de 1878. Gratuit.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">5 min</span></div>
+    <div class="stop">
+      <div class="stop-icon">🌉</div>
+      <div class="stop-content">
+        <div class="stop-time">13h30 — 15 min</div>
+        <div class="stop-place">The Grotto · London Bridge</div>
+        <div class="stop-desc">The Grotto : eau qui s'engouffre dans un trou naturel. London Bridge : arche naturelle. Rapide mais spectaculaire. Gratuits.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">20 min</span></div>
+    <div class="sleep-row">
+      <div class="sleep-icon">🌙</div>
+      <div>
+        <div class="sleep-text">Nuit 2 — Princetown</div>
+        <div class="sleep-sub">6 km des Apôtres — voir options ci-dessous</div>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="stop-icon">⛺</div>
+      <div class="stop-content">
+        <div class="stop-time">14h00 — Soirée libre</div>
+        <div class="stop-place">Princetown — Installation</div>
+        <div class="stop-desc">Arrivée tôt ! En soirée : retourner aux Apôtres pour le coucher de soleil (20 min A/R) — lumière dorée sur les roches, magique.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="day-block" style="margin-bottom:0;">
+  <div class="day-header j3">
+    <div class="day-num">J3</div>
+    <div class="day-info">
+      <div class="day-title">MERCREDI — Bay of Islands › Tower Hill › Melbourne</div>
+      <div class="day-sub">~3h30 de route retour</div>
+    </div>
+  </div>
+  <div class="stops">
+    <div class="stop">
+      <div class="stop-icon">🌅</div>
+      <div class="stop-content">
+        <div class="stop-time">9h00</div>
+        <div class="stop-place">Départ Princetown</div>
+        <div class="stop-desc">Café et on reprend la route vers l'ouest.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">15 min</span></div>
+    <div class="stop">
+      <div class="stop-icon">🏝️</div>
+      <div class="stop-content">
+        <div class="stop-time">9h15 — 15 min</div>
+        <div class="stop-place">Bay of Islands ⭐</div>
+        <div class="stop-desc">Formations rocheuses moins connues que les Apôtres, souvent sans foule. Sur le chemin — zéro détour. Gratuit.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">1h</span></div>
+    <div class="stop">
+      <div class="stop-icon">🌋</div>
+      <div class="stop-content">
+        <div class="stop-time">10h30 — 1h15</div>
+        <div class="stop-place">Tower Hill Wildlife Reserve ⭐</div>
+        <div class="stop-desc">Ancien volcan. Émeus, koalas et wallabies en totale liberté. Boucle principale 1h à pied. Gratuit.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">20 min</span></div>
+    <div class="stop">
+      <div class="stop-icon">🍜</div>
+      <div class="stop-content">
+        <div class="stop-time">12h00 — 1h</div>
+        <div class="stop-place">Déjeuner à Warrnambool</div>
+        <div class="stop-desc">Dernier repas face à l'océan avant le retour.</div>
+      </div>
+    </div>
+    <div class="drive-row"><span class="arrow">↓</span><span class="drive-text">2h45 par la Princes Highway A1</span></div>
+    <div class="stop">
+      <div class="stop-icon">🏙️</div>
+      <div class="stop-content">
+        <div class="stop-time">~15h45</div>
+        <div class="stop-place">Arrivée Melbourne</div>
+        <div class="stop-desc">Retour en ville !</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Où dormir</div>
+
+<div class="tip-block">
+  <div class="tip-title">💡 Camping gratuit jusqu'au 30 juin 2025</div>
+  <div class="tip-text">Les campings Parks Victoria sont gratuits jusqu'au 30 juin. Réservation obligatoire même à 0$ sur <a href="https://parkstay.vic.gov.au" style="color:#7d6608;font-weight:700;">parkstay.vic.gov.au</a></div>
+</div>
+
+<div class="maps-block" style="margin-bottom:10px;">
+  <div class="maps-item">
+    <div>
+      <div class="maps-label">🏕️ Great Ocean Road Parks</div>
+      <div class="maps-sub">Trouver un camping — bungalows, powered sites, tente</div>
+    </div>
+    <a class="maps-btn" href="https://greatoceanroadparks.com.au/find-a-park" style="background:#27ae60;">Chercher</a>
+  </div>
+</div>
+
+<div class="camp-block">
+  <div class="camp-item">
+    <div class="camp-night">🌙 NUIT 1 — Après Cape Otway</div>
+    <div class="camp-name">Johanna Beach Campground ⭐</div>
+    <span class="camp-type free">GRATUIT (jusqu'au 30 juin 2025)</span>
+    <div class="camp-desc">Plage sauvage spectaculaire, ciel étoilé exceptionnel. Toilettes, eau de pluie.</div>
+    <div class="camp-price">Réservation obligatoire · <a href="https://parkstay.vic.gov.au" style="color:#e67e22;">parkstay.vic.gov.au</a></div>
+  </div>
+  <div class="camp-item">
+    <div class="camp-name">Apollo Bay Recreation Reserve</div>
+    <span class="camp-type paid">PAYANT</span>
+    <div class="camp-desc">En centre-ville, 2 min des restos et de la plage. Douches chaudes, sites powered.</div>
+    <div class="camp-price">~34–50 AUD / nuit · <a href="https://greatoceanroadparks.com.au/find-a-park" style="color:#e67e22;">greatoceanroadparks.com.au</a></div>
+  </div>
+</div>
+
+<div class="camp-block" style="margin-bottom:0;">
+  <div class="camp-item">
+    <div class="camp-night">🌙 NUIT 2 — Près des Apôtres</div>
+    <div class="camp-name">Princetown Recreation Reserve ⭐</div>
+    <span class="camp-type paid">PAYANT</span>
+    <div class="camp-desc">À 6 km des Apôtres — idéal pour le coucher de soleil ! Kangourous sur le site, au bord de la rivière. Douches chaudes, BBQ.</div>
+    <div class="camp-price">~20–30 AUD / nuit · <a href="https://greatoceanroadparks.com.au/find-a-park" style="color:#e67e22;">greatoceanroadparks.com.au</a></div>
+  </div>
+  <div class="camp-item">
+    <div class="camp-name">Port Campbell Recreation Reserve</div>
+    <span class="camp-type paid">PAYANT</span>
+    <div class="camp-desc">En centre-ville de Port Campbell, proche des restos. Sites powered disponibles.</div>
+    <div class="camp-price">~15–20 AUD / pers · <a href="https://greatoceanroadparks.com.au/find-a-park" style="color:#e67e22;">greatoceanroadparks.com.au</a></div>
+  </div>
+</div>
+
+<div class="section-title">Liens Google Maps</div>
+
+<div class="maps-block" style="margin-bottom:10px;">
+  <div class="maps-item">
+    <div>
+      <div class="maps-label">🟠 Jour 1 — Lundi</div>
+      <div class="maps-sub">Melbourne → Bells Beach → Lorne → Apollo Bay → Johanna Beach → Cape Otway</div>
+    </div>
+    <a class="maps-btn" href="https://www.google.com/maps/dir/Melbourne+CBD/Bells+Beach,+Torquay+VIC/Lorne+VIC/Apollo+Bay+VIC/Johanna+Beach+VIC/Cape+Otway+Lightstation">Ouvrir</a>
+  </div>
+  <div class="maps-item">
+    <div>
+      <div class="maps-label">🔵 Jour 2 — Mardi</div>
+      <div class="maps-sub">Johanna → Redwoods → Hopetoun Falls → Apôtres → Loch Ard → Grotto → Princetown</div>
+    </div>
+    <a class="maps-btn" href="https://www.google.com/maps/dir/Johanna+Beach+VIC/Otway+Fly+Treetop+Adventures+Redwood+Forest/Hopetoun+Falls+Beech+Forest+VIC/Twelve+Apostles/Loch+Ard+Gorge/The+Grotto+Port+Campbell/Princetown+VIC">Ouvrir</a>
+  </div>
+  <div class="maps-item">
+    <div>
+      <div class="maps-label">🟢 Jour 3 — Mercredi</div>
+      <div class="maps-sub">Princetown → Bay of Islands → Tower Hill → Warrnambool → Melbourne</div>
+    </div>
+    <a class="maps-btn" href="https://www.google.com/maps/dir/Princetown+VIC/Bay+of+Islands+Coastal+Park/Tower+Hill+Wildlife+Reserve/Warrnambool+VIC/Melbourne+CBD">Ouvrir</a>
+  </div>
+</div>
+
+<div class="warn-block">
+  <div class="warn-title">⚠️ Rappels importants</div>
+  <div class="warn-text">
+    • Restez toujours sur la <strong>B100</strong> pour les vues côtières.<br>
+    • Cape Otway = cul-de-sac, revenez sur vos pas après.<br>
+    • Pas de péages sur la GOR — activer "Éviter les péages" uniquement pour quitter Melbourne.
+  </div>
+</div>
+
+<div class="footer">🌊 Bon road trip !<br>Great Ocean Road — Lundi › Mercredi</div>
+
+</body>
+</html>
